@@ -1,0 +1,132 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
+#include <ctime>
+#include <chrono>
+
+using namespace std;
+using namespace std::chrono;
+
+// ---------------- Linear Search ----------------
+int linearSearch(vector<int> &arr, int key)
+{
+    for (int i = 0; i < arr.size(); i++)
+    {
+        if (arr[i] == key)
+            return i;
+    }
+
+    return -1;
+}
+
+// ---------------- Binary Search ----------------
+int binarySearch(vector<int> &arr, int key)
+{
+    int low = 0;
+    int high = arr.size() - 1;
+
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] == key)
+            return mid;
+
+        else if (arr[mid] < key)
+            low = mid + 1;
+
+        else
+            high = mid - 1;
+    }
+
+    return -1;
+}
+
+int main()
+{
+    const int n = 100;
+
+    vector<int> arr(n);
+
+    // Generate random numbers
+    srand(time(0));
+
+    for (int i = 0; i < n; i++)
+    {
+        arr[i] = rand() % 1000;
+    }
+
+    // Display original array
+    cout << "Original Array:\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << arr[i] << " ";
+    }
+
+    cout << "\n\n";
+
+    // Element to search
+    int key;
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    // ---------------- Linear Search ----------------
+    auto start = high_resolution_clock::now();
+
+    int linearResult = linearSearch(arr, key);
+
+    auto stop = high_resolution_clock::now();
+
+    auto linearTime =
+        duration_cast<nanoseconds>(stop - start).count();
+
+    // ---------------- Sort Array ----------------
+    vector<int> sortedArr = arr;
+
+    sort(sortedArr.begin(), sortedArr.end());
+
+    cout << "\nSorted Array:\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << sortedArr[i] << " ";
+    }
+
+    cout << "\n\n";
+
+    // ---------------- Binary Search ----------------
+    start = high_resolution_clock::now();
+
+    int binaryResult = binarySearch(sortedArr, key);
+
+    stop = high_resolution_clock::now();
+
+    auto binaryTime =
+        duration_cast<nanoseconds>(stop - start).count();
+
+    // ---------------- Results ----------------
+    cout << "========== SEARCH RESULTS ==========\n\n";
+
+    if (linearResult != -1)
+        cout << "Linear Search : Element found at index "
+             << linearResult << "\n";
+    else
+        cout << "Linear Search : Element not found\n";
+
+    cout << "Linear Search Time : "
+         << linearTime << " nanoseconds\n\n";
+
+    if (binaryResult != -1)
+        cout << "Binary Search : Element found at sorted index "
+             << binaryResult << "\n";
+    else
+        cout << "Binary Search : Element not found\n";
+
+    cout << "Binary Search Time : "
+         << binaryTime << " nanoseconds\n";
+
+    return 0;
+}
